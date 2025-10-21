@@ -115,8 +115,8 @@ export default function Dashboard({ user, onLogout }) {
           </CardHeader>
           <CardContent>
             {voteData && voteData.length > 0 ? (
-              <div style={{ width: '100%', height: '350px' }}>
-                <ResponsiveContainer width="100%" height="100%">
+              <div style={{ width: '100%', height: 350, minHeight: 350 }}>
+                <ResponsiveContainer key={voteData.length}>
                   <BarChart data={voteData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                     <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} />
