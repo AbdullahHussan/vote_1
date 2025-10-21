@@ -138,8 +138,8 @@ export default function Elections({ user, onLogout }) {
                 <CardTitle className="text-white">Vote Distribution</CardTitle>
               </CardHeader>
               <CardContent>
-                <div style={{ width: '100%', height: '300px' }}>
-                  <ResponsiveContainer width="100%" height="100%">
+                <div style={{ width: '100%', height: 300, minHeight: 300 }}>
+                  <ResponsiveContainer key={voteResults.length}>
                     <BarChart data={voteResults} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                       <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} />
