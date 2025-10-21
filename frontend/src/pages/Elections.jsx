@@ -38,6 +38,15 @@ export default function Elections({ user, onLogout }) {
     };
   }, []);
 
+  // Trigger window resize when data loads to fix chart rendering
+  useEffect(() => {
+    if (voteResults && voteResults.length > 0) {
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      }, 100);
+    }
+  }, [voteResults]);
+
   const fetchData = async () => {
     try {
       const token = localStorage.getItem('token');
