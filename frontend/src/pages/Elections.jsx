@@ -169,8 +169,8 @@ export default function Elections({ user, onLogout }) {
                 <CardTitle className="text-white">Vote Percentage</CardTitle>
               </CardHeader>
               <CardContent>
-                <div style={{ width: '100%', height: '280px' }}>
-                  <ResponsiveContainer width="100%" height="100%">
+                <div style={{ width: '100%', height: 280, minHeight: 280 }}>
+                  <ResponsiveContainer key={`pie-${voteResults.length}`}>
                     <PieChart>
                       <Pie
                         data={voteResults}
