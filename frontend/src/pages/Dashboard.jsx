@@ -35,6 +35,15 @@ export default function Dashboard({ user, onLogout }) {
     };
   }, []);
 
+  // Trigger window resize when data loads to fix chart rendering
+  useEffect(() => {
+    if (voteData && voteData.length > 0) {
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      }, 100);
+    }
+  }, [voteData]);
+
   const fetchData = async () => {
     try {
       const token = localStorage.getItem('token');
